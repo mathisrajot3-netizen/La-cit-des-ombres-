@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="La Cité des Ombres — crée ton avatar, accomplis des quêtes et forge ta réputation." />
+  <title>La Cité des Ombres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Accueil La Cité des Ombres"><span class="brand-mark">✦</span><span>LA CITÉ <i>DES OMBRES</i></span></a>
+    <div class="top-stats"><span class="currency">◆ <b id="headerCoins">100</b></span><span class="rank-pill"><span class="live-dot"></span> SAISON 01</span></div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">TON HISTOIRE COMMENCE ICI</p><h1>La ville n'attend<br><span>que toi.</span></h1><p class="intro-copy">Explore les recoins cachés. Accomplis des missions. Construis ta légende.</p></div>
+      <div class="weather-card"><span class="weather-icon">☾</span><div><small>QUARTIER CENTRAL</small><strong>Après minuit</strong><small class="muted">La nuit est à toi.</small></div></div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel character-panel">
+        <div class="panel-heading"><div><p class="eyebrow">TON AVATAR</p><h2 id="characterName">Le Novice</h2></div><span class="level-tag" id="levelTag">NIV. 1</span></div>
+        <div class="avatar-stage" id="avatarStage" data-outfit="streetwear" data-hair="fade" data-aura="mystery">
+          <div class="stage-grid"></div><div class="avatar-glow"></div>
+          <div class="avatar" aria-label="Aperçu stylisé de ton personnage"><div class="avatar-shadow"></div><div class="avatar-head"><div class="hair"></div><div class="face"><i></i><i></i></div></div><div class="neck"></div><div class="avatar-body"><div class="jacket-line"></div><div class="shirt"></div><div class="arm arm-left"></div><div class="arm arm-right"></div></div><div class="avatar-legs"><div></div><div></div></div><div class="avatar-shoes"><i></i><i></i></div></div>
+          <span class="stage-label">APERÇU DU PERSONNAGE</span>
+        </div>
+        <div class="identity-row"><div><span class="muted tiny">TON STYLE</span><strong id="styleLabel">Streetwear luxe</strong></div><div class="identity-right"><span class="muted tiny">RÉPUTATION</span><strong id="reputation">0 <small>REP</small></strong></div></div>
+        <div class="xp-block"><div class="xp-label"><span>EXPÉRIENCE</span><strong><span id="xpNow">0</span> / <span id="xpGoal">100</span> XP</strong></div><div class="progress-track"><div id="xpBar" class="progress-fill"></div></div></div>
+        <button class="primary-button full" id="openCustomize">✦ Personnaliser mon personnage</button>
+      </article>
+
+      <div class="right-column">
+        <section class="panel stats-panel"><div class="panel-heading"><div><p class="eyebrow">TA PROGRESSION</p><h2>Fais-toi un nom.</h2></div><span class="stat-icon">↗</span></div><div class="stats-grid"><div class="stat-box"><span>◆</span><strong id="coinStat">100</strong><small>PIÈCES</small></div><div class="stat-box"><span>✧</span><strong id="questStat">0</strong><small>QUÊTES FINIES</small></div><div class="stat-box"><span>♛</span><strong id="levelStat">1</strong><small>NIVEAU</small></div></div></section>
+
+        <section class="panel quests-panel"><div class="panel-heading"><div><p class="eyebrow">OBJECTIFS DU JOUR</p><h2>Petites quêtes, grande légende.</h2></div><span class="quest-count" id="questCount">0 / 3</span></div><div id="questList" class="quest-list"></div><p class="reset-note">Les quêtes quotidiennes se renouvellent chaque jour.</p></section>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel shop-panel"><div class="panel-heading"><div><p class="eyebrow">LE MARCHÉ NOIR</p><h2>Un peu de style.</h2></div><span class="shop-symbol">◇</span></div><p class="section-copy">Débloque des pièces rares pour te démarquer dans la ville.</p><div id="shopItems" class="shop-grid"></div></article>
+      <article class="panel city-panel"><p class="eyebrow">RUMEUR DE LA VILLE</p><h2>Tout le monde<br>commence quelque part.</h2><p>On raconte qu'une porte apparaît parfois derrière la station abandonnée. Personne ne sait où elle mène.</p><div class="city-footer"><span class="mystery-icon">?</span><span>SECRET N° 001<br><b>À DÉCOUVRIR</b></span></div></article>
+    </section>
+    <footer><span>✦ LA CITÉ DES OMBRES</span><span>Une ville. Mille histoires. La tienne commence maintenant.</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="customizeModal" hidden>
+    <section class="modal panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><p class="eyebrow">ATELIER PERSONNEL</p><h2 id="modalTitle">Crée ton identité.</h2></div><button class="icon-button" id="closeCustomize" aria-label="Fermer">×</button></div>
+      <label>Nom du personnage<input id="nameInput" maxlength="18" placeholder="Ex. Noctis" /></label>
+      <label>Tenue<select id="outfitSelect"><option value="streetwear">Streetwear luxe</option><option value="techwear">Techwear futuriste</option><option value="elegant">Élégant chic</option><option value="sport">Sportwear premium</option></select></label>
+      <label>Coiffure<select id="hairSelect"><option value="fade">Dégradé moderne</option><option value="curls">Bouclés</option><option value="long">Mi-longs</option><option value="slick">Plaqués</option></select></label>
+      <label>Aura<select id="auraSelect"><option value="mystery">Mystérieux</option><option value="bold">Rebelle</option><option value="royal">Prestigieux</option><option value="calm">Imperturbable</option></select></label>
+      <button class="primary-button full" id="saveCharacter">Enregistrer mon personnage</button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
